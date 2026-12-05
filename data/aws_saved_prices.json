@@ -1,0 +1,74 @@
+{
+  "snapshot": "2026-12-03",
+  "note": "Fallback only. Used when AWS's price files cannot be reached and no recent copy is cached. EC2 rates marked in the live AWS file on 2026-12-03 for US East (N. Virginia); others from AWS pricing pages.",
+  "fx": {
+    "updated": "Thu, 03 Dec 2026 00:02:31 +0000",
+    "provider": "ExchangeRate-API (saved copy)",
+    "rates": {"USD": 1, "INR": 93.08069, "EUR": 0.921906, "GBP": 0.768346, "JPY": 160.864648,
+              "AUD": 1.507515, "SGD": 1.294219, "CAD": 1.42381, "AED": 3.6725}
+  },
+  "regions": {
+    "us-east-1": {
+      "ec2": {
+        "Linux": {
+          "t2.micro":   {"hourly": 0.0116, "vcpu": 1, "memory_gib": 1,   "family": "General purpose"},
+          "t2.small":   {"hourly": 0.023,  "vcpu": 1, "memory_gib": 2,   "family": "General purpose"},
+          "t2.medium":  {"hourly": 0.0464, "vcpu": 2, "memory_gib": 4,   "family": "General purpose"},
+          "t2.xlarge":  {"hourly": 0.1856, "vcpu": 4, "memory_gib": 16,  "family": "General purpose"},
+          "t3.nano":    {"hourly": 0.0052, "vcpu": 2, "memory_gib": 0.5, "family": "General purpose"},
+          "t3.micro":   {"hourly": 0.0104, "vcpu": 2, "memory_gib": 1,   "family": "General purpose"},
+          "t3.small":   {"hourly": 0.0208, "vcpu": 2, "memory_gib": 2,   "family": "General purpose"},
+          "t3.medium":  {"hourly": 0.0416, "vcpu": 2, "memory_gib": 4,   "family": "General purpose"},
+          "t3.large":   {"hourly": 0.0832, "vcpu": 2, "memory_gib": 8,   "family": "General purpose"},
+          "t3.xlarge":  {"hourly": 0.1664, "vcpu": 4, "memory_gib": 16,  "family": "General purpose"},
+          "t3.2xlarge": {"hourly": 0.3328, "vcpu": 8, "memory_gib": 32,  "family": "General purpose"},
+          "t3a.micro":  {"hourly": 0.0094, "vcpu": 2, "memory_gib": 1,   "family": "General purpose"},
+          "t3a.small":  {"hourly": 0.0188, "vcpu": 2, "memory_gib": 2,   "family": "General purpose"},
+          "t3a.medium": {"hourly": 0.0376, "vcpu": 2, "memory_gib": 4,   "family": "General purpose"},
+          "t3a.large":  {"hourly": 0.0752, "vcpu": 2, "memory_gib": 8,   "family": "General purpose"},
+          "t4g.nano":   {"hourly": 0.0042, "vcpu": 2, "memory_gib": 0.5, "family": "General purpose"},
+          "t4g.micro":  {"hourly": 0.0084, "vcpu": 2, "memory_gib": 1,   "family": "General purpose"},
+          "t4g.small":  {"hourly": 0.0168, "vcpu": 2, "memory_gib": 2,   "family": "General purpose"},
+          "t4g.medium": {"hourly": 0.0336, "vcpu": 2, "memory_gib": 4,   "family": "General purpose"},
+          "t4g.large":  {"hourly": 0.0672, "vcpu": 2, "memory_gib": 8,   "family": "General purpose"},
+          "t4g.xlarge": {"hourly": 0.1344, "vcpu": 4, "memory_gib": 16,  "family": "General purpose"},
+          "m5.large":   {"hourly": 0.096,  "vcpu": 2, "memory_gib": 8,   "family": "General purpose"},
+          "m5.xlarge":  {"hourly": 0.192,  "vcpu": 4, "memory_gib": 16,  "family": "General purpose"},
+          "m5.2xlarge": {"hourly": 0.384,  "vcpu": 8, "memory_gib": 32,  "family": "General purpose"},
+          "m7i.large":  {"hourly": 0.1008, "vcpu": 2, "memory_gib": 8,   "family": "General purpose"},
+          "m7i.xlarge": {"hourly": 0.2016, "vcpu": 4, "memory_gib": 16,  "family": "General purpose"},
+          "m7a.large":  {"hourly": 0.11592, "vcpu": 2, "memory_gib": 8,  "family": "General purpose"},
+          "m7a.xlarge": {"hourly": 0.23184, "vcpu": 4, "memory_gib": 16, "family": "General purpose"},
+          "m8i.2xlarge": {"hourly": 0.42336, "vcpu": 8, "memory_gib": 32, "family": "General purpose"},
+          "c7i.large":  {"hourly": 0.08925, "vcpu": 2, "memory_gib": 4,  "family": "Compute optimized"},
+          "c7i.xlarge": {"hourly": 0.1785, "vcpu": 4, "memory_gib": 8,   "family": "Compute optimized"},
+          "c7i.2xlarge": {"hourly": 0.357, "vcpu": 8, "memory_gib": 16,  "family": "Compute optimized"},
+          "c5d.xlarge": {"hourly": 0.192,  "vcpu": 4, "memory_gib": 8,   "family": "Compute optimized"},
+          "r7i.large":  {"hourly": 0.1323, "vcpu": 2, "memory_gib": 16,  "family": "Memory optimized"},
+          "r7i.xlarge": {"hourly": 0.2646, "vcpu": 4, "memory_gib": 32,  "family": "Memory optimized"}
+        }
+      },
+      "ebs": {"gp3": 0.08, "gp2": 0.10},
+      "s3": {"standard": [[51200, 0.023], [460800, 0.022], [null, 0.021]], "standard_ia": [[null, 0.0125]]},
+      "lambda": {"request": 0.0000002, "gb_second_x86": 0.0000166667, "gb_second_arm": 0.0000133334},
+      "rds": {
+        "mysql": {
+          "db.t3.micro": {"single": 0.017, "multi": 0.034}, "db.t3.small": {"single": 0.034, "multi": 0.068},
+          "db.t3.medium": {"single": 0.068, "multi": 0.136}, "db.t3.large": {"single": 0.136, "multi": 0.272},
+          "db.t4g.micro": {"single": 0.016, "multi": 0.032}, "db.t4g.small": {"single": 0.032, "multi": 0.064},
+          "db.t4g.medium": {"single": 0.065, "multi": 0.13}, "db.t4g.large": {"single": 0.129, "multi": 0.258},
+          "db.m5.large": {"single": 0.171, "multi": 0.342}, "db.r5.large": {"single": 0.25, "multi": 0.5}
+        },
+        "postgresql": {
+          "db.t3.micro": {"single": 0.018, "multi": 0.036}, "db.t3.small": {"single": 0.036, "multi": 0.072},
+          "db.t3.medium": {"single": 0.072, "multi": 0.144}, "db.t3.large": {"single": 0.145, "multi": 0.29},
+          "db.t4g.micro": {"single": 0.016, "multi": 0.032}, "db.t4g.small": {"single": 0.032, "multi": 0.064},
+          "db.t4g.medium": {"single": 0.065, "multi": 0.13}, "db.t4g.large": {"single": 0.129, "multi": 0.258},
+          "db.m5.large": {"single": 0.178, "multi": 0.356}
+        }
+      },
+      "rds-storage": {"gp3": {"single": 0.115, "multi": 0.23}, "gp2": {"single": 0.115, "multi": 0.23}},
+      "egress": [[10140, 0.09], [40960, 0.085], [102400, 0.07], [null, 0.05]]
+    }
+  }
+}

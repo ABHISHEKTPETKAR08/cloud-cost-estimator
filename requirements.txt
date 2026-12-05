@@ -1,0 +1,4 @@
+# Bill Planner website (what Vercel runs). Vercel reads pyproject.toml; this file is for pip users.
+fastapi>=0.115
+fpdf2>=2.8
+uvicorn>=0.29        # local server only; Vercel runs the app itself

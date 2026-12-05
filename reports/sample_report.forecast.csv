@@ -1,0 +1,73 @@
+Cloud,Month,Free-tier plan,Cost P10 (USD),Cost P50 (USD),Cost P90 (USD),Servers (P50),Traffic vs today (P50),Chance under budget this month,Chance under budget so far
+AWS,1,Always Free (any account),0.00,0.00,0.00,2,1.00,1.00,1.00
+AWS,2,Always Free (any account),49.91,55.95,73.64,2,1.06,1.00,1.00
+AWS,3,Always Free (any account),75.72,82.74,101.06,2,1.13,1.00,1.00
+AWS,4,Always Free (any account),76.80,85.26,105.86,2,1.18,1.00,1.00
+AWS,5,Always Free (any account),81.19,99.83,111.72,3,1.28,1.00,1.00
+AWS,6,Always Free (any account),82.27,103.62,117.09,3,1.36,1.00,1.00
+AWS,7,Always Free (any account),84.71,106.57,122.43,3,1.42,1.00,1.00
+AWS,8,Always Free (any account),97.06,112.29,140.61,3,1.54,0.98,0.97
+AWS,9,Always Free (any account),97.98,116.19,152.21,3,1.62,0.88,0.87
+AWS,10,Always Free (any account),99.84,120.97,159.64,3,1.72,0.83,0.77
+AWS,11,Always Free (any account),103.70,136.93,178.60,4,1.85,0.70,0.65
+AWS,12,Always Free (any account),103.58,140.84,191.49,4,1.93,0.61,0.56
+AWS,13,Always Free (any account),106.99,148.59,214.14,4,2.09,0.52,0.46
+AWS,14,Always Free (any account),107.86,153.89,224.91,4,2.21,0.45,0.39
+AWS,15,Always Free (any account),111.25,162.94,252.92,4,2.40,0.38,0.33
+AWS,16,Always Free (any account),115.68,180.04,264.20,5,2.55,0.32,0.28
+AWS,17,Always Free (any account),115.54,187.77,292.29,5,2.71,0.30,0.24
+AWS,18,Always Free (any account),119.33,195.52,312.92,5,2.87,0.27,0.21
+AWS,19,Always Free (any account),120.33,210.96,344.49,5,3.00,0.22,0.18
+AWS,20,Always Free (any account),123.88,220.70,376.59,6,3.19,0.19,0.15
+AWS,21,Always Free (any account),139.30,232.68,410.78,6,3.44,0.18,0.14
+AWS,22,Always Free (any account),138.82,249.98,445.95,7,3.62,0.16,0.12
+AWS,23,Always Free (any account),139.80,263.47,507.81,7,3.88,0.15,0.11
+AWS,24,Always Free (any account),145.24,274.68,530.85,7,4.12,0.11,0.10
+Azure,1,"Free account, first 12 months",0.00,0.00,0.00,2,1.00,1.00,1.00
+Azure,2,"Free account, first 12 months",41.34,46.92,61.60,2,1.06,1.00,1.00
+Azure,3,"Free account, first 12 months",43.61,50.09,65.36,2,1.13,1.00,1.00
+Azure,4,"Free account, first 12 months",44.61,52.41,69.78,2,1.18,1.00,1.00
+Azure,5,"Free account, first 12 months",48.65,64.22,75.18,3,1.28,1.00,1.00
+Azure,6,"Free account, first 12 months",49.65,67.72,80.14,3,1.36,1.00,1.00
+Azure,7,"Free account, first 12 months",51.90,70.44,85.07,3,1.42,1.00,1.00
+Azure,8,"Free account, first 12 months",61.67,75.71,100.21,3,1.54,1.00,1.00
+Azure,9,"Free account, first 12 months",62.52,79.31,110.90,3,1.62,1.00,1.00
+Azure,10,"Free account, first 12 months",64.23,83.72,117.75,3,1.72,0.99,0.99
+Azure,11,"Free account, first 12 months",67.79,96.81,135.26,4,1.85,0.97,0.97
+Azure,12,"Free account, first 12 months",67.68,100.41,147.15,4,1.93,0.92,0.91
+Azure,13,Always free services,101.55,140.54,202.24,4,2.09,0.61,0.61
+Azure,14,Always free services,102.36,145.43,212.18,4,2.21,0.55,0.52
+Azure,15,Always free services,105.48,153.77,238.63,4,2.40,0.46,0.42
+Azure,16,Always free services,109.57,170.17,249.03,5,2.55,0.39,0.36
+Azure,17,Always free services,109.44,177.30,275.56,5,2.71,0.36,0.32
+Azure,18,Always free services,112.94,184.44,294.61,5,2.87,0.33,0.28
+Azure,19,Always free services,113.85,199.28,324.32,5,3.00,0.28,0.25
+Azure,20,Always free services,117.13,208.29,354.55,6,3.19,0.25,0.23
+Azure,21,Always free services,131.98,219.34,386.70,6,3.44,0.23,0.20
+Azure,22,Always free services,131.54,235.84,419.77,7,3.62,0.18,0.15
+Azure,23,Always free services,132.44,248.36,477.44,7,3.88,0.18,0.14
+Azure,24,Always free services,137.46,258.70,499.32,7,4.12,0.15,0.12
+Google Cloud,1,Always Free tier,0.00,0.00,0.00,2,1.00,1.00,1.00
+Google Cloud,2,Always Free tier,0.00,0.00,0.00,2,1.06,1.00,1.00
+Google Cloud,3,Always Free tier,10.68,24.42,47.50,2,1.13,1.00,1.00
+Google Cloud,4,Always Free tier,104.14,114.47,136.54,2,1.18,0.99,0.99
+Google Cloud,5,Always Free tier,109.49,129.18,143.69,3,1.28,0.97,0.97
+Google Cloud,6,Always Free tier,110.82,133.80,150.26,3,1.36,0.90,0.88
+Google Cloud,7,Always Free tier,113.80,137.41,156.78,3,1.42,0.81,0.76
+Google Cloud,8,Always Free tier,125.81,144.39,175.89,3,1.54,0.63,0.57
+Google Cloud,9,Always Free tier,126.92,149.16,190.05,3,1.62,0.53,0.45
+Google Cloud,10,Always Free tier,129.19,154.99,199.12,3,1.72,0.41,0.34
+Google Cloud,11,Always Free tier,133.90,171.40,219.19,4,1.85,0.31,0.26
+Google Cloud,12,Always Free tier,133.76,176.16,234.02,4,1.93,0.27,0.21
+Google Cloud,13,Always Free tier,137.91,185.63,257.53,4,2.09,0.24,0.17
+Google Cloud,14,Always Free tier,138.99,192.11,269.78,4,2.21,0.21,0.14
+Google Cloud,15,Always Free tier,143.12,203.15,299.37,4,2.40,0.16,0.11
+Google Cloud,16,Always Free tier,148.53,220.94,312.20,5,2.55,0.11,0.07
+Google Cloud,17,Always Free tier,148.36,229.80,341.89,5,2.71,0.11,0.06
+Google Cloud,18,Always Free tier,152.99,238.60,365.28,5,2.87,0.09,0.04
+Google Cloud,19,Always Free tier,154.20,254.04,398.98,5,3.00,0.09,0.04
+Google Cloud,20,Always Free tier,158.54,264.99,433.24,6,3.19,0.07,0.04
+Google Cloud,21,Always Free tier,174.29,278.60,469.87,6,3.44,0.05,0.03
+Google Cloud,22,Always Free tier,173.70,296.31,507.61,7,3.62,0.04,0.02
+Google Cloud,23,Always Free tier,174.90,311.37,575.69,7,3.88,0.05,0.02
+Google Cloud,24,Always Free tier,181.54,324.12,599.64,7,4.12,0.03,0.01

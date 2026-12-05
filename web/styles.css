@@ -1,0 +1,264 @@
+/* Bill Planner
+   A cool grey desk for the form; a warm paper receipt that prints itself as you type.
+   One bold element (the receipt and its highlighted total). Everything else stays quiet. */
+
+/* IBM Plex, self-hosted (SIL Open Font License, see fonts/OFL-LICENSE.txt) */
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("/static/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("/static/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("/static/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("/static/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("/static/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("/static/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --desk: #e6eaee;
+  --desk-2: #dbe1e7;
+  --ink: #1b2733;
+  --ink-2: #52606d;
+  --line: #c4ccd4;
+  --field: #aeb8c2;
+  --paper: #fffdf8;
+  --teal: #0e5e6f;
+  --teal-2: #d7e8eb;
+  --amber: #f4c24c;
+  --free: #2b6e47;
+  --warn: #8a4b00;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --r-field: 6px;
+  --r-block: 10px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+a { color: var(--teal); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--teal) 55%, transparent); outline-offset: 2px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 12px; background: var(--paper); padding: 8px 12px; z-index: 10; }
+
+/* ---------------------------------------------------------------- masthead */
+.masthead {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  max-width: 1180px; margin: 0 auto; padding: 22px 24px 0;
+}
+.wordmark { font-weight: 600; font-size: 1.125rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.wordmark span { font-weight: 400; color: var(--ink-2); }
+.price-status { font-size: 0.875rem; color: var(--ink-2); display: flex; gap: 12px; align-items: baseline; }
+.price-status.is-live::before, .price-status.is-saved::before, .price-status.is-mixed::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; display: inline-block; align-self: center;
+}
+.price-status.is-live::before { background: var(--free); }
+.price-status.is-mixed::before, .price-status.is-saved::before { background: var(--warn); }
+
+/* ---------------------------------------------------------------- intro */
+.intro { max-width: 1180px; margin: 0 auto; padding: 44px 24px 8px; }
+.intro h1 {
+  font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.08; font-weight: 600; letter-spacing: -0.02em;
+  margin: 0 0 14px; max-width: 18ch;
+}
+.intro p { margin: 0; max-width: 62ch; color: var(--ink-2); font-size: 1.0625rem; }
+
+/* ---------------------------------------------------------------- layout */
+.workspace {
+  max-width: 1180px; margin: 0 auto; padding: 24px 24px 48px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start;
+}
+.receipt-column { position: sticky; top: 20px; }
+
+/* ---------------------------------------------------------------- form */
+.step { padding: 28px 0; border-top: 1px solid var(--line); }
+.step:first-child { border-top: 0; padding-top: 8px; }
+.step h2 { font-size: 1.25rem; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+.step-n { color: var(--teal); margin-right: 2px; }
+.lede { margin: 0 0 16px; max-width: 62ch; }
+.hint { margin: 10px 0 0; font-size: 0.875rem; color: var(--ink-2); max-width: 62ch; }
+.hint:empty { display: none; }
+
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; margin-top: 14px; }
+.fields.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 0.875rem; color: var(--ink-2); }
+.field.narrow { max-width: 220px; }
+.field .spec { font-size: 0.8125rem; }
+
+input, select {
+  font: inherit; font-size: 1rem; color: var(--ink); background: #fff;
+  border: 1px solid var(--field); border-radius: var(--r-field); height: 42px; padding: 0 12px; width: 100%;
+}
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--teal); margin: 0; }
+input:hover, select:hover { border-color: var(--ink-2); }
+input[aria-invalid="true"] { border-color: var(--warn); background: #fff8ef; }
+.with-unit { position: relative; display: block; }
+.with-unit input { padding-right: 32px; }
+.with-unit span { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-2); }
+
+.check { display: flex; gap: 10px; align-items: center; font-size: 1rem; cursor: pointer; }
+.credits { margin-top: 14px; }
+
+button { font: inherit; cursor: pointer; }
+.text-button {
+  background: none; border: 0; padding: 0; color: var(--teal); font-size: 0.875rem;
+  text-decoration: underline; text-underline-offset: 2px; margin-top: 12px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chips button {
+  background: transparent; border: 1px solid var(--field); border-radius: 999px; padding: 6px 14px;
+  font-size: 0.875rem; color: var(--ink);
+}
+.chips button:hover { background: #fff; }
+.chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* services */
+.item {
+  background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--teal);
+  border-radius: var(--r-block); padding: 16px 18px 18px; margin: 16px 0 0; min-width: 0;
+}
+.item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.item-head h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.item-head .text-button { margin: 0; }
+.item p.what { margin: 2px 0 0; font-size: 0.875rem; color: var(--ink-2); }
+.schedule-custom[hidden] { display: none; }
+.empty { margin: 16px 0 0; color: var(--ink-2); }
+
+.add-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.add-row button {
+  background: var(--desk-2); border: 1px solid transparent; border-radius: var(--r-field);
+  padding: 9px 14px; color: var(--ink); font-size: 0.9375rem;
+}
+.add-row button::before { content: "+"; margin-right: 8px; color: var(--teal); font-weight: 600; }
+.add-row button:hover { background: #fff; border-color: var(--field); }
+
+/* ---------------------------------------------------------------- the receipt */
+.receipt {
+  position: relative;
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  padding: 26px 24px 40px;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 1px 0 rgba(27, 39, 51, 0.06), 0 18px 30px -18px rgba(27, 39, 51, 0.35);
+  transition: opacity 120ms linear;
+}
+/* torn bottom edge: desk-coloured teeth painted over the paper */
+.receipt::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 12px;
+  background:
+    linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 12px 12px repeat-x,
+    linear-gradient(-135deg, var(--paper) 50%, transparent 50%) 0 0 / 12px 12px repeat-x;
+  transform: translateY(100%);
+}
+.receipt.is-updating { opacity: 0.55; }
+.receipt-wait { margin: 0; color: var(--ink-2); font-family: var(--sans); }
+.r-head { text-align: center; padding-bottom: 14px; border-bottom: 1px dashed var(--field); margin-bottom: 14px; }
+.r-head strong { display: block; font-size: 0.9375rem; letter-spacing: 0.02em; }
+.r-head span { display: block; color: var(--ink-2); }
+.r-rows { list-style: none; margin: 0; padding: 0; }
+.r-rows li { display: flex; align-items: baseline; gap: 6px; padding: 3px 0; }
+.r-rows .lead { flex: 1; border-bottom: 1px dotted #9aa5b1; transform: translateY(-4px); min-width: 12px; }
+.r-rows .amt { white-space: nowrap; }
+.r-rows li.sub { color: var(--ink-2); }
+.r-rows li.credit { color: var(--free); }
+.r-sep { border: 0; border-top: 1px dashed var(--field); margin: 12px 0; }
+.r-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 4px; }
+.r-total span { font-weight: 500; }
+.r-total output {
+  font-size: 1.875rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2;
+  background: linear-gradient(transparent 58%, var(--amber) 58%, var(--amber) 92%, transparent 92%);
+  padding: 0 2px;
+}
+.r-foot { margin: 12px 0 0; color: var(--ink-2); }
+.r-foot p { margin: 2px 0; }
+.r-error { font-family: var(--sans); color: var(--warn); margin: 0; }
+.r-actions { margin-top: 18px; font-family: var(--sans); display: grid; gap: 12px; justify-items: start; }
+.r-shared { margin: 0; font-size: 0.875rem; color: var(--ink-2); }
+.r-pdf { width: 100%; padding: 11px 14px; border: 0; border-radius: 4px; background: var(--ink); color: #fff;
+  font: 500 0.9375rem/1.2 var(--sans); cursor: pointer; }
+.r-pdf:hover { background: var(--teal); }
+.r-pdf:disabled, .bill-actions button:disabled { opacity: 0.75; cursor: progress; }
+.r-actions a { font-size: 0.9375rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .r-total output.bump { animation: bump 380ms ease-out; }
+  @keyframes bump { from { background-color: color-mix(in srgb, var(--amber) 40%, transparent); } to { background-color: transparent; } }
+}
+
+/* ---------------------------------------------------------------- itemised bill */
+.bill { max-width: 1180px; margin: 0 auto; padding: 8px 24px 56px; }
+.bill-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  border-top: 2px solid var(--ink); padding-top: 22px; }
+.bill-head h2 { margin: 0; font-size: 1.5rem; letter-spacing: -0.01em; }
+.bill-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.bill-actions button {
+  background: #fff; border: 1px solid var(--field); border-radius: var(--r-field); padding: 8px 14px; font-size: 0.9375rem;
+}
+.bill-actions button:first-child { background: var(--teal); border-color: var(--teal); color: #fff; }
+.month { margin-top: 28px; background: #fff; border-radius: var(--r-block); border: 1px solid var(--line); overflow-x: auto; }
+.month table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; min-width: 720px; }
+.month caption { text-align: left; padding: 14px 16px 10px; font-weight: 600; font-size: 1.0625rem; }
+.month caption span { font-weight: 400; color: var(--ink-2); font-size: 0.9375rem; }
+.month th { text-align: left; font-weight: 500; color: var(--ink-2); font-size: 0.8125rem; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+.month td { padding: 9px 16px; border-bottom: 1px solid #e8ecf0; vertical-align: top; }
+.month td small { display: block; color: var(--ink-2); font-size: 0.8125rem; }
+.month .num { text-align: right; white-space: nowrap; }
+.month .free { color: var(--free); }
+.month tfoot td { border-bottom: 0; padding-top: 6px; padding-bottom: 6px; }
+.month tfoot tr:first-child td { border-top: 1px solid var(--line); padding-top: 12px; }
+.month tfoot tr.grand td { font-weight: 600; padding-bottom: 14px; }
+.tag { display: inline-block; font-size: 0.75rem; color: var(--warn); border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+
+.bill-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+.bill-extras h3 { margin: 0 0 4px; font-size: 1.0625rem; }
+.nearby { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9375rem; }
+.nearby th { text-align: left; font-weight: 500; color: var(--ink-2); font-size: 0.8125rem; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.nearby td { padding: 8px; border-bottom: 1px solid var(--line); }
+.nearby tr.current td { font-weight: 600; }
+.nearby .num { text-align: right; white-space: nowrap; }
+.nearby button { background: none; border: 0; color: var(--teal); text-decoration: underline; padding: 0; font-size: 0.875rem; }
+.sources { list-style: none; padding: 0; margin: 12px 0 0; font-size: 0.9375rem; }
+.sources li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.sources li small { display: block; color: var(--ink-2); }
+
+.mobile-total { display: none; }
+
+.footer { max-width: 1180px; margin: 0 auto; padding: 24px 24px 40px; color: var(--ink-2); font-size: 0.8125rem; border-top: 1px solid var(--line); }
+.footer p { max-width: 90ch; margin: 0; }
+
+/* ---------------------------------------------------------------- small screens */
+@media (max-width: 980px) {
+  .workspace { grid-template-columns: 1fr; gap: 24px; }
+  .receipt-column { position: static; max-width: 520px; }
+  .bill-extras { grid-template-columns: 1fr; }
+  .mobile-total:not([hidden]) {
+    display: flex; justify-content: space-between; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    background: var(--ink); color: #fff; padding: 12px 20px; text-decoration: none; font-family: var(--mono);
+  }
+  body { padding-bottom: 56px; }
+}
+@media (max-width: 560px) {
+  .fields, .fields.three { grid-template-columns: 1fr; }
+  .intro { padding-top: 28px; }
+}
+
+/* ---------------------------------------------------------------- print: just the bill */
+@media print {
+  body { background: #fff; padding: 0; }
+  .masthead .price-status, .intro p, .planner, .receipt-column, .bill-actions, .mobile-total, .skip { display: none !important; }
+  .workspace { display: block; padding: 0; }
+  .bill { display: block !important; padding: 0; }
+  .month { border: 1px solid #999; break-inside: avoid; }
+  .month table { min-width: 0; }
+  .bill-extras { grid-template-columns: 1fr; }
+}

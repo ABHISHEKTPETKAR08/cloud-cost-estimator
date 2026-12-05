@@ -1,0 +1,10 @@
+Category,Item,Usage,Unit,Free tier applied,Billable,Rate,Monthly cost (USD),Cost without free tier (USD),Working
+Compute,t3.micro (On-Demand),1460,instance-hours,0.0,1460.0,$0.0104/h,15.18,15.18,"2 x 730 h = 1,460 h; - 0 free h = 1,460 h x $0.0104"
+Compute,Block storage (EBS gp3),60,GB-month,0.0,60.0,$0.08/GB-month,4.80,4.80,60 GB - 0 free = 60 GB x $0.08
+Storage,S3 Standard (frequent access),500,GB-month,0.0,500.0,tiered from $0.023/GB-month,11.50,11.50,500 GB - 0 free = 500 GB priced on volume tiers
+Database,db.t3.micro (On-Demand),730,instance-hours,0.0,730.0,$0.017/h,12.41,12.41,1 x 730 h = 730 h; - 0 free h = 730 h x $0.017
+Database,Database storage,50,GB-month,0.0,50.0,$0.115/GB-month,5.75,5.75,50 GB x 1 instance(s) - 0 free = 50 GB x $0.115
+Networking,Data transfer out to internet,400,GB,100.0,300.0,tiered from $0.09/GB,27.00,36.00,400 GB - 100 free = 300 GB priced on volume tiers
+
+TOTAL,,,,,,,76.64,85.64,
+Monthly budget,,,,,,,150.00,,

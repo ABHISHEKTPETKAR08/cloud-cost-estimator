@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "key": "azure",
+    "provider": "Azure",
+    "order": 2,
+    "region": "East US (Virginia)",
+    "currency": "USD",
+    "hours_per_month": 730,
+    "pricing_snapshot": "2026-12",
+    "os": "Linux",
+    "terms": {
+      "servers": "Virtual Machines",
+      "commitment": "Reserved VM Instances",
+      "budgets": "Azure Cost Management budgets",
+      "anomaly": "Cost Management anomaly alerts",
+      "cdn": "Azure Front Door / CDN",
+      "cdn_free_gb": 0,
+      "ha": "zone-redundant high availability",
+      "tags": "resource tags"
+    },
+    "notes": [
+      "Pay-as-you-go list prices for East US, Linux, from the Azure Retail Prices API where available.",
+      "VM reservations: the B2s 1-yr rate is published (about 42% off); other B-series sizes and 3-yr terms use the same ratios (1-yr x0.584, 3-yr x0.38), which match published Bsv2 rates. B-series prices scale linearly.",
+      "Disks use Standard SSD, approximated per GB from the E10 (128 GiB) price. Azure actually bills disks in fixed size steps.",
+      "Blob Hot/Cool/Archive LRS rates come from Azure's published pricing guides rather than the Retail Prices API. The Cold tier is not modelled, so cold data maps to Cool.",
+      "Azure Database for MySQL Burstable has no reserved pricing, and high availability needs the General Purpose tier. HA is shown as 2x the burstable rate, so the real cost will be higher.",
+      "Serverless uses the Functions Flex Consumption plan (the recommended plan; Linux Consumption retires 30 Sep 2028), with instance memory rounded up to 512/2048/4096 MB."
+    ],
+    "sources": [
+      "https://prices.azure.com/api/retail/prices",
+      "https://azure.microsoft.com/pricing/details/virtual-machines/linux/",
+      "https://azure.microsoft.com/pricing/details/data-transfers/",
+      "https://azure.microsoft.com/pricing/details/functions/",
+      "https://azure.microsoft.com/pricing/details/mysql/flexible-server/",
+      "https://azure.microsoft.com/pricing/details/storage/blobs/",
+      "https://azure.microsoft.com/pricing/purchase-options/azure-account/",
+      "https://learn.microsoft.com/azure/mysql/flexible-server/how-to-deploy-on-azure-free-account"
+    ]
+  },
+
+  "free_tier": {
+    "plans": {
+      "none": {
+        "label": "No free tier (worst-case planning)",
+        "description": "Ignores every allowance."
+      },
+      "always_free": {
+        "label": "Always free services",
+        "description": "Allowances every Azure account keeps: 100 GB data transfer out and the Functions free grant."
+      },
+      "new_account_12_month": {
+        "label": "Free account, first 12 months",
+        "description": "New Azure accounts: 12 months of free VM, storage and database allowances plus the always-free services.",
+        "duration_months": 12,
+        "then": "always_free"
+      }
+    },
+    "account_profiles": {
+      "new": {"plan": "new_account_12_month", "credits": 200, "credit_months": 1,
+              "note": "12 months of free services plus a $200 credit to use within 30 days."},
+      "existing": {"plan": "always_free", "credits": 0, "credit_months": 0, "note": "Always-free services only."},
+      "none": {"plan": "none", "credits": 0, "credit_months": 0, "note": "No free usage."}
+    },
+    "allowances": {
+      "egress_gb": {"amount": 100, "unit": "GB/month", "plans": ["always_free", "new_account_12_month"],
+                    "note": "First 100 GB/month of internet egress is free for all customers."},
+      "functions_requests": {"amount": 250000, "unit": "executions/month", "plans": ["always_free", "new_account_12_month"]},
+      "functions_gb_seconds": {"amount": 100000, "unit": "GB-seconds/month", "plans": ["always_free", "new_account_12_month"]},
+      "compute_hours": {"amount": 750, "unit": "instance-hours/month", "plans": ["new_account_12_month"],
+                        "eligible_types": ["B1s"], "note": "750 hours of B1s burstable VMs per month for 12 months."},
+      "block_storage_gb": {"amount": 128, "unit": "GB-month", "plans": ["new_account_12_month"],
+                           "note": "Two 64 GiB managed disks for 12 months (Premium SSD in the offer, modelled as GB here)."},
+      "object_storage_gb": {"amount": 5, "unit": "GB-month", "plans": ["new_account_12_month"], "eligible_classes": ["hot"]},
+      "database_hours": {"amount": 750, "unit": "instance-hours/month", "plans": ["new_account_12_month"],
+                         "eligible_types": ["B1ms"], "single_az_only": true},
+      "database_storage_gb": {"amount": 32, "unit": "GB-month", "plans": ["new_account_12_month"]}
+    }
+  },
+
+  "compute": {
+    "service": "Azure Virtual Machines (B-series)",
+    "instances": {
+      "B1s":  {"vcpu": 1, "memory_gib": 1,  "on_demand": 0.0104, "reserved_1yr": 0.0061, "reserved_3yr": 0.0040},
+      "B1ms": {"vcpu": 1, "memory_gib": 2,  "on_demand": 0.0207, "reserved_1yr": 0.0121, "reserved_3yr": 0.0079},
+      "B2s":  {"vcpu": 2, "memory_gib": 4,  "on_demand": 0.0416, "reserved_1yr": 0.0243, "reserved_3yr": 0.0158},
+      "B2ms": {"vcpu": 2, "memory_gib": 8,  "on_demand": 0.0832, "reserved_1yr": 0.0486, "reserved_3yr": 0.0316},
+      "B4ms": {"vcpu": 4, "memory_gib": 16, "on_demand": 0.166,  "reserved_1yr": 0.0969, "reserved_3yr": 0.0631}
+    }
+  },
+
+  "block_storage": {"service": "Azure Standard SSD managed disks", "price_per_gb_month": 0.075},
+
+  "object_storage": {
+    "service": "Azure Blob Storage (LRS)",
+    "classes": {
+      "hot":     {"label": "Blob Hot tier", "access": "hot",
+                  "tiers": [{"size_gb": 51200, "price": 0.018}, {"size_gb": 460800, "price": 0.0173}, {"size_gb": null, "price": 0.0166}]},
+      "cool":    {"label": "Blob Cool tier", "access": "infrequent", "tiers": [{"size_gb": null, "price": 0.01}]},
+      "archive": {"label": "Blob Archive tier", "access": "archive", "tiers": [{"size_gb": null, "price": 0.00099}]}
+    }
+  },
+
+  "database": {
+    "service": "Azure Database for MySQL Flexible Server (Burstable)",
+    "multi_az_multiplier": 2,
+    "storage_price_per_gb_month": 0.115,
+    "instances": {
+      "B1ms": {"vcpu": 1, "memory_gib": 2,  "on_demand": 0.017, "reserved_1yr": null, "reserved_3yr": null},
+      "B2s":  {"vcpu": 2, "memory_gib": 4,  "on_demand": 0.068, "reserved_1yr": null, "reserved_3yr": null},
+      "B2ms": {"vcpu": 2, "memory_gib": 8,  "on_demand": 0.136, "reserved_1yr": null, "reserved_3yr": null},
+      "B4ms": {"vcpu": 4, "memory_gib": 16, "on_demand": 0.272, "reserved_1yr": null, "reserved_3yr": null}
+    }
+  },
+
+  "networking": {
+    "service": "Internet egress (Microsoft premium global network)",
+    "egress_tiers_note": "After the first 100 GB free: next 10 TB, next 40 TB, next 100 TB, next 350 TB (1 TB = 1,000 GB).",
+    "egress_tiers": [
+      {"size_gb": 10000, "price": 0.087},
+      {"size_gb": 40000, "price": 0.083},
+      {"size_gb": 100000, "price": 0.07},
+      {"size_gb": null, "price": 0.05}
+    ]
+  },
+
+  "serverless": {
+    "functions": {
+      "service": "Azure Functions (Flex Consumption)",
+      "request_price_per_million": 0.40,
+      "gb_second_price": 0.000026,
+      "vcpu_second_price": 0,
+      "memory_options_mb": [512, 2048, 4096]
+    },
+    "http_gateway": {"service": "Built-in HTTP trigger", "request_price_per_million": 0, "built_in": true}
+  }
+}

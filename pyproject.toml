@@ -1,0 +1,17 @@
+# Vercel reads this file: it installs [project].dependencies and runs the app named in [tool.vercel].
+# Only the Bill Planner website is deployed; the Streamlit forecaster has its own requirements file.
+[project]
+name = "aws-bill-planner"
+version = "1.1.0"
+description = "Estimate an AWS bill from live public prices, month by month, without an AWS account."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "fpdf2>=2.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.vercel]
+entrypoint = "server.main:app"

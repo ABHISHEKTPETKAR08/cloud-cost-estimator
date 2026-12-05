@@ -1,0 +1,16 @@
+# Not part of the Bill Planner website, so not uploaded to Vercel
+app.py
+cli.py
+tests/
+reports/
+scenarios/
+scripts/
+docs/
+data/pricing/
+data/cache/
+requirements-forecaster.txt
+requirements-dev.txt
+**/__pycache__/
+.pytest_cache/
+.venv/
+*.zip

@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "key": "aws",
+    "provider": "AWS",
+    "order": 1,
+    "region": "us-east-1 (US East, N. Virginia)",
+    "currency": "USD",
+    "hours_per_month": 730,
+    "pricing_snapshot": "2026-12",
+    "os": "Linux",
+    "terms": {
+      "servers": "EC2",
+      "commitment": "Reserved Instances",
+      "budgets": "AWS Budgets",
+      "anomaly": "AWS Cost Anomaly Detection",
+      "cdn": "CloudFront",
+      "cdn_free_gb": 1024,
+      "ha": "Multi-AZ",
+      "tags": "cost allocation tags"
+    },
+    "notes": [
+      "Published list prices for us-east-1, Linux, shared tenancy. Taxes, support plans and Savings Plans are excluded.",
+      "Reserved rates are 'effective hourly' (upfront amortised over the term). EC2 T3 1-yr is about 42% and 3-yr about 62% below On-Demand.",
+      "The legacy 12-month free tier only applied to accounts opened before 15 Jul 2025; by December 2026 every such account is past its first year."
+    ],
+    "sources": [
+      "https://aws.amazon.com/ec2/instance-types/t3/",
+      "https://aws.amazon.com/s3/pricing/",
+      "https://aws.amazon.com/rds/mysql/pricing/",
+      "https://aws.amazon.com/lambda/pricing/",
+      "https://aws.amazon.com/api-gateway/pricing/",
+      "https://aws.amazon.com/free/",
+      "https://aws.amazon.com/about-aws/global-infrastructure/global-network/faqs/"
+    ]
+  },
+
+  "free_tier": {
+    "plans": {
+      "none": {
+        "label": "No free tier (worst-case planning)",
+        "description": "Ignores every allowance. Use this to see the true run-rate."
+      },
+      "always_free": {
+        "label": "Always Free (any account)",
+        "description": "Permanent monthly allowances available to every AWS account."
+      },
+      "legacy_12_month": {
+        "label": "Legacy 12-month Free Tier",
+        "description": "Accounts opened before 15 Jul 2025, during their first 12 months: Always Free plus the 12-month trial allowances.",
+        "duration_months": 12,
+        "then": "always_free"
+      }
+    },
+    "account_profiles": {
+      "new": {"plan": "always_free", "credits": 100, "credit_months": 6,
+              "note": "New accounts get $100 in credits (up to $200 with onboarding activities) for 6 months instead of a 12-month trial."},
+      "existing": {"plan": "always_free", "credits": 0, "credit_months": 0, "note": "Always Free allowances only."},
+      "none": {"plan": "none", "credits": 0, "credit_months": 0, "note": "No free usage."}
+    },
+    "allowances": {
+      "egress_gb": {"amount": 100, "unit": "GB/month", "plans": ["always_free", "legacy_12_month"],
+                    "note": "100 GB/month to the internet, aggregated across services and regions."},
+      "functions_requests": {"amount": 1000000, "unit": "requests/month", "plans": ["always_free", "legacy_12_month"]},
+      "functions_gb_seconds": {"amount": 400000, "unit": "GB-seconds/month", "plans": ["always_free", "legacy_12_month"]},
+      "compute_hours": {"amount": 750, "unit": "instance-hours/month", "plans": ["legacy_12_month"],
+                        "eligible_types": ["t3.micro"], "note": "Shared across all eligible instances. On-Demand only."},
+      "block_storage_gb": {"amount": 30, "unit": "GB-month", "plans": ["legacy_12_month"]},
+      "object_storage_gb": {"amount": 5, "unit": "GB-month", "plans": ["legacy_12_month"], "eligible_classes": ["standard"]},
+      "database_hours": {"amount": 750, "unit": "instance-hours/month", "plans": ["legacy_12_month"],
+                         "eligible_types": ["db.t3.micro"], "single_az_only": true},
+      "database_storage_gb": {"amount": 20, "unit": "GB-month", "plans": ["legacy_12_month"]},
+      "api_requests": {"amount": 1000000, "unit": "requests/month", "plans": ["legacy_12_month"]}
+    }
+  },
+
+  "compute": {
+    "service": "Amazon EC2",
+    "instances": {
+      "t3.nano":   {"vcpu": 2, "memory_gib": 0.5, "on_demand": 0.0052, "reserved_1yr": 0.0030, "reserved_3yr": 0.0020},
+      "t3.micro":  {"vcpu": 2, "memory_gib": 1,   "on_demand": 0.0104, "reserved_1yr": 0.0060, "reserved_3yr": 0.0040},
+      "t3.small":  {"vcpu": 2, "memory_gib": 2,   "on_demand": 0.0208, "reserved_1yr": 0.0121, "reserved_3yr": 0.0079},
+      "t3.medium": {"vcpu": 2, "memory_gib": 4,   "on_demand": 0.0416, "reserved_1yr": 0.0241, "reserved_3yr": 0.0158},
+      "t3.large":  {"vcpu": 2, "memory_gib": 8,   "on_demand": 0.0832, "reserved_1yr": 0.0483, "reserved_3yr": 0.0316},
+      "t3.xlarge": {"vcpu": 4, "memory_gib": 16,  "on_demand": 0.1664, "reserved_1yr": 0.0965, "reserved_3yr": 0.0632}
+    }
+  },
+
+  "block_storage": {"service": "Amazon EBS gp3", "price_per_gb_month": 0.08},
+
+  "object_storage": {
+    "service": "Amazon S3",
+    "classes": {
+      "standard": {"label": "S3 Standard (frequent access)", "access": "hot",
+                   "tiers": [{"size_gb": 51200, "price": 0.023}, {"size_gb": 460800, "price": 0.022}, {"size_gb": null, "price": 0.021}]},
+      "standard_ia":      {"label": "S3 Standard-Infrequent Access", "access": "infrequent", "tiers": [{"size_gb": null, "price": 0.0125}]},
+      "one_zone_ia":      {"label": "S3 One Zone-Infrequent Access", "access": "infrequent", "tiers": [{"size_gb": null, "price": 0.01}]},
+      "glacier_instant":  {"label": "S3 Glacier Instant Retrieval",  "access": "cold", "tiers": [{"size_gb": null, "price": 0.004}]},
+      "glacier_flexible": {"label": "S3 Glacier Flexible Retrieval", "access": "cold", "tiers": [{"size_gb": null, "price": 0.0036}]},
+      "deep_archive":     {"label": "S3 Glacier Deep Archive",       "access": "archive", "tiers": [{"size_gb": null, "price": 0.00099}]}
+    }
+  },
+
+  "database": {
+    "service": "Amazon RDS for MySQL",
+    "multi_az_multiplier": 2,
+    "storage_price_per_gb_month": 0.115,
+    "instances": {
+      "db.t3.micro":  {"vcpu": 2, "memory_gib": 1, "on_demand": 0.017, "reserved_1yr": 0.012, "reserved_3yr": null},
+      "db.t3.small":  {"vcpu": 2, "memory_gib": 2, "on_demand": 0.034, "reserved_1yr": 0.024, "reserved_3yr": null},
+      "db.t3.medium": {"vcpu": 2, "memory_gib": 4, "on_demand": 0.068, "reserved_1yr": 0.048, "reserved_3yr": null},
+      "db.t3.large":  {"vcpu": 2, "memory_gib": 8, "on_demand": 0.136, "reserved_1yr": 0.096, "reserved_3yr": null}
+    }
+  },
+
+  "networking": {
+    "service": "Data transfer out to internet",
+    "egress_tiers_note": "Tier sizes apply to billable GB after the 100 GB free allowance (AWS: next 9.999 TB / next 40 TB / next 100 TB / over 150 TB).",
+    "egress_tiers": [
+      {"size_gb": 10140, "price": 0.09},
+      {"size_gb": 40960, "price": 0.085},
+      {"size_gb": 102400, "price": 0.07},
+      {"size_gb": null, "price": 0.05}
+    ]
+  },
+
+  "serverless": {
+    "functions": {
+      "service": "AWS Lambda",
+      "request_price_per_million": 0.20,
+      "gb_second_price": 0.0000166667,
+      "vcpu_second_price": 0
+    },
+    "http_gateway": {"service": "Amazon API Gateway (HTTP API)", "request_price_per_million": 1.00, "built_in": false}
+  }
+}

@@ -1,0 +1,5 @@
+# Budget forecaster (Streamlit), run locally with: streamlit run app.py
+-r requirements.txt
+streamlit>=1.50
+altair>=5.0
+pandas>=2.0

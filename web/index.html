@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bill Planner: what will AWS charge you?</title>
+  <meta name="description" content="Price an AWS setup before you sign up. Live AWS rates for the region nearest you, billed month by month.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 3h18v26l-3-2-3 2-3-2-3 2-3-2-3 2z' fill='%23fffdf8' stroke='%231b2733' stroke-width='2'/%3E%3Crect x='11' y='17' width='10' height='4' fill='%23f4c24c'/%3E%3Cpath d='M11 9h10M11 13h7' stroke='%231b2733' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="/static/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip" href="#planner">Skip to the form</a>
+
+  <header class="masthead">
+    <a class="wordmark" href="/">Bill Planner <span>for AWS</span></a>
+    <div class="price-status" id="price-status" role="status" aria-live="polite">
+      <span id="price-status-text">Checking today's AWS prices…</span>
+      <button type="button" class="text-button" id="refresh-prices" hidden>Check again</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>What will AWS charge you?</h1>
+      <p>Describe what you plan to run and for how long. We price it with the rates AWS publishes for the
+        region nearest you and show the bill you'd get each month. You don't need an AWS account.</p>
+    </section>
+
+    <div class="workspace">
+      <form id="planner" class="planner" novalidate>
+
+        <section class="step" aria-labelledby="step-where">
+          <h2 id="step-where"><span class="step-n">1.</span> Where you are</h2>
+          <p class="lede" id="loc-summary">Working out your nearest AWS region…</p>
+          <div class="fields">
+            <label class="field">Country
+              <select id="country" autocomplete="country"></select>
+            </label>
+            <label class="field">AWS region
+              <select id="region"></select>
+            </label>
+            <label class="field">Show prices in
+              <select id="currency"></select>
+            </label>
+            <label class="field">Tax added to your bill
+              <span class="with-unit"><input id="tax" type="number" inputmode="decimal" min="0" max="50" step="0.1"><span>%</span></span>
+            </label>
+          </div>
+          <p class="hint" id="tax-note"></p>
+          <button type="button" class="text-button" id="use-location">Use my exact location instead</button>
+        </section>
+
+        <section class="step" aria-labelledby="step-when">
+          <h2 id="step-when"><span class="step-n">2.</span> How long you'll run it</h2>
+          <div class="fields">
+            <label class="field">From <input type="date" id="start" required></label>
+            <label class="field">Until (last day) <input type="date" id="end" required></label>
+          </div>
+          <div class="chips" role="group" aria-label="Set the length">
+            <button type="button" data-span="7">1 week</button>
+            <button type="button" data-span="30">30 days</button>
+            <button type="button" data-months="3">3 months</button>
+            <button type="button" data-months="6">6 months</button>
+            <button type="button" data-months="12">1 year</button>
+          </div>
+          <p class="hint" id="period-summary"></p>
+        </section>
+
+        <section class="step" aria-labelledby="step-what">
+          <h2 id="step-what"><span class="step-n">3.</span> What you'll run</h2>
+          <div id="items"></div>
+          <p class="empty" id="items-empty" hidden>Nothing added yet. Most projects start with one virtual server.</p>
+          <div class="add-row" role="group" aria-label="Add a service">
+            <button type="button" data-add="server">Virtual server</button>
+            <button type="button" data-add="database">Database</button>
+            <button type="button" data-add="storage">File storage</button>
+            <button type="button" data-add="functions">Functions</button>
+            <button type="button" data-add="transfer">Data sent to users</button>
+          </div>
+        </section>
+
+        <section class="step" aria-labelledby="step-account">
+          <h2 id="step-account"><span class="step-n">4.</span> Your AWS account</h2>
+          <label class="check"><input type="checkbox" id="new-account"> I'll open a new AWS account for this</label>
+          <div id="credits-row" class="credits" hidden>
+            <label class="field narrow">Sign-up credits (US$)
+              <input type="number" id="credits" min="0" max="200" step="1" value="100" inputmode="numeric">
+            </label>
+            <p class="hint">New AWS accounts get $100 in credits, and up to $200 after AWS's onboarding tasks.
+              Credits pay your earliest bills first and expire 12 months after sign-up.</p>
+          </div>
+        </section>
+      </form>
+
+      <aside class="receipt-column" aria-label="Your estimate">
+        <div class="receipt" id="receipt">
+          <p class="receipt-wait">Your estimate appears here as you fill in the form.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="bill" id="bill" aria-labelledby="bill-title" hidden>
+      <div class="bill-head">
+        <h2 id="bill-title">Itemised bill</h2>
+        <div class="bill-actions">
+          <button type="button" data-pdf>Download PDF report</button>
+          <button type="button" id="print">Print</button>
+          <button type="button" id="copy-link">Copy link to this estimate</button>
+          <button type="button" id="download">Download as JSON</button>
+        </div>
+      </div>
+      <p class="hint" id="fx-note"></p>
+      <div id="months"></div>
+      <div class="bill-extras">
+        <div>
+          <h3>The same setup in nearby regions</h3>
+          <p class="hint" id="nearby-note">Closer regions usually respond faster for you. Prices differ by region.</p>
+          <div id="nearby"></div>
+        </div>
+        <div>
+          <h3>Where these prices come from</h3>
+          <ul class="sources" id="sources"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="mobile-total" id="mobile-total" href="#receipt" hidden></a>
+
+  <footer class="footer">
+    <p>Bill Planner is an independent estimator and isn't affiliated with Amazon Web Services. Prices come from
+      the public price files behind AWS's pricing pages. Your real bill depends on exact usage, taxes and your
+      agreement with AWS. <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>.</p>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
